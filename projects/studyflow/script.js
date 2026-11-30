@@ -2,6 +2,10 @@ const STORAGE_KEY = "studyflow-tasks";
 
 const form = document.getElementById("task-form");
 const taskInput = document.getElementById("task-input");
+
+// 获取任务搜索框
+const taskSearchInput = document.getElementById("task-search-input");
+
 const taskDate = document.getElementById("task-date");
 const taskList = document.getElementById("task-list");
 const completedCount = document.getElementById("completed-count");
@@ -118,23 +122,34 @@ function createTaskElement(task) {
 }
 
 
+
 function renderTasks() {
   taskList.innerHTML = "";
 
-  // 根据当前筛选状态获取需要显示的任务
+  // 获取搜索关键词，并转换成小写
+  const keyword = taskSearchInput.value.trim().toLowerCase();
+
+  // 第一步：根据任务状态进行筛选
   let filteredTasks = tasks;
 
   if (currentFilter === "active") {
-    filteredTasks = tasks.filter(function (task) {
+    filteredTasks = filteredTasks.filter(function (task) {
       return !task.done;
     });
   } else if (currentFilter === "completed") {
-    filteredTasks = tasks.filter(function (task) {
+    filteredTasks = filteredTasks.filter(function (task) {
       return task.done;
     });
   }
 
-  // 显示筛选后的任务
+  // 第二步：根据搜索关键词进行筛选
+  if (keyword) {
+    filteredTasks = filteredTasks.filter(function (task) {
+      return task.name.toLowerCase().includes(keyword);
+    });
+  }
+
+  // 第三步：显示最终筛选结果
   filteredTasks.forEach(function (task) {
     taskList.appendChild(createTaskElement(task));
   });
@@ -142,6 +157,7 @@ function renderTasks() {
   // 更新学习进度
   updateProgress();
 }
+
 
 
 function updateProgress() {
@@ -267,6 +283,11 @@ filterActiveBtn.addEventListener("click", function () {
 filterCompletedBtn.addEventListener("click", function () {
   currentFilter = "completed";
   updateFilterButtons();
+  renderTasks();
+});
+
+// 搜索框输入时，实时更新任务列表
+taskSearchInput.addEventListener("input", function () {
   renderTasks();
 });
 
