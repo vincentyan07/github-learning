@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 页头：品牌主标题与一句话简介 -->
+  <header>
+    <h1>StudyFlow 学习计划管理器</h1>
+    <p>让学习计划更清晰，让每天的进步看得见。</p>
+  </header>
+
+  <!-- 主内容区：集中放置表单、任务列表与进度 -->
+  <main>
+    <!-- 任务录入区：输入任务内容、选择日期并提交 -->
+    <section aria-labelledby="task-form-title">
+      <h2 id="task-form-title">添加学习任务</h2>
+      <form id="task-form">
+        <!-- 任务内容输入框 -->
+        <div>
+          <label for="task-input">学习任务</label>
+          <input type="text" id="task-input" name="task" placeholder="请输入学习任务" required>
+        </div>
+        <!-- 计划日期选择框 -->
+        <div>
+          <label for="task-date">计划日期</label>
+          <input type="date" id="task-date" name="date">
+        </div>
+        <!-- 提交按钮：后续由 JavaScript 接管提交逻辑 -->
+        <button type="submit">添加任务</button>
+      </form>
+    </section>
+
+    <!-- 任务列表区：预留给 JavaScript 动态渲染任务项 -->
+    <section id="task-list-section" aria-labelledby="task-list-title">
+      <h2 id="task-list-title">我的学习任务</h2>
+      <!-- 任务筛选区：根据完成状态切换列表显示范围 -->
+      <div class="task-filters" role="group" aria-label="任务筛选">
+        <!-- 全部任务：默认选中 -->
+        <button type="button" id="filter-all" class="filter-btn active" aria-pressed="true">全部任务</button>
+        <!-- 待完成：只显示未完成任务 -->
+        <button type="button" id="filter-active" class="filter-btn" aria-pressed="false">待完成</button>
+        <!-- 已完成：只显示已完成任务 -->
+        <button type="button" id="filter-completed" class="filter-btn" aria-pressed="false">已完成</button>
+      </div>
+      <ul id="task-list">
+        <!-- 任务项将由 JavaScript 动态插入 -->
+      </ul>
+    </section>
+
+    <!-- 学习进度区：预留给 JavaScript 更新完成情况 -->
+    <section id="progress-section" aria-labelledby="progress-title">
+      <h2 id="progress-title">学习进度</h2>
+      <p>已完成 <span id="completed-count">0</span> / <span id="total-count">0</span> 项任务</p>
+      <progress id="progress-bar" value="0" max="100"></progress>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
